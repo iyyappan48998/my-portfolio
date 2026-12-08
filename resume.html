@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iyyappan V — Resume | Cloud &amp; DevOps Engineer</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <script>
+    try {
+      if (localStorage.getItem("iyyappan-theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #06080c;
+      --paper: #0e141d;
+      --border: rgba(45, 212, 191, 0.24);
+      --text: #f3f7fa;
+      --muted: #bcc8d6;
+      --accent: #2dd4bf;
+      --accent-ink: #031613;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f7fb;
+      --paper: #ffffff;
+      --border: rgba(109, 40, 217, 0.2);
+      --text: #111827;
+      --muted: #374151;
+      --accent: #6d28d9;
+      --accent-ink: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem 3rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    .toolbar {
+      width: min(100%, 860px);
+      margin: 0 auto 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .resume-sheet {
+      width: min(100%, 860px);
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 2.6rem);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Centered Resume Header */
+    .resume-header {
+      text-align: center;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .resume-name {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .resume-role {
+      margin: 0.25rem 0 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .resume-contact-rows {
+      display: grid;
+      gap: 0.3rem;
+      justify-items: center;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .resume-contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.25rem 0.65rem;
+    }
+
+    .resume-contact-line a {
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .resume-contact-line a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .sep {
+      opacity: 0.45;
+    }
+
+    section {
+      margin-bottom: 1.35rem;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 0.7rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 0.3rem;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Education & Project Rows */
+    .entry {
+      margin-bottom: 0.95rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem 1rem;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .entry-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.55rem;
+    }
+
+    .entry-tag {
+      font-weight: 500;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .entry-meta {
+      flex-shrink: 0;
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .entry-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.15rem;
+    }
+
+    /* Aligned 2-Column Technical Skills Table */
+    .skills-grid {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .skill-row {
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr);
+      gap: 0.2rem 1rem;
+      align-items: baseline;
+      font-size: 0.93rem;
+    }
+
+    .skill-label {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .skill-value {
+      color: var(--muted);
+    }
+
+    ul.bullet-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    ul.bullet-list li {
+      margin-bottom: 0.26rem;
+    }
+
+    ul.bullet-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Certifications Aligned List */
+    .cert-rows {
+      display: grid;
+      gap: 0.38rem;
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .cert-row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.3rem 1rem;
+    }
+
+    .cert-date {
+      flex-shrink: 0;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      .entry-head,
+      .cert-row-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .skill-row {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 11mm 13mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+        padding: 0;
+        font-size: 9.4pt;
+        line-height: 1.4;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .resume-sheet {
+        width: 100%;
+        padding: 0;
+        background: #ffffff;
+        border: none;
+        box-shadow: none;
+      }
+
+      .resume-header {
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.75rem;
+        border-color: #cbd5e1;
+      }
+
+      .resume-name {
+        font-size: 18pt;
+      }
+
+      .resume-role {
+        font-size: 10.5pt;
+        margin: 0.15rem 0 0.45rem;
+        color: #1e40af;
+      }
+
+      .resume-contact-rows {
+        font-size: 8.6pt;
+        gap: 0.15rem;
+      }
+
+      section {
+        margin-bottom: 0.72rem;
+      }
+
+      h2 {
+        font-size: 9.5pt;
+        margin-bottom: 0.4rem;
+        padding-bottom: 0.18rem;
+        color: #1e40af;
+        border-color: #93c5fd;
+      }
+
+      p,
+      .skill-row,
+      ul.bullet-list,
+      .cert-rows,
+      .entry-sub {
+        font-size: 9pt;
+        color: #374151;
+      }
+
+      .entry {
+        margin-bottom: 0.55rem;
+      }
+
+      .entry-head {
+        font-size: 9.4pt;
+      }
+
+      .skill-row {
+        grid-template-columns: 168px minmax(0, 1fr);
+      }
+
+      .skills-grid,
+      .cert-rows {
+        gap: 0.2rem;
+      }
+
+      ul.bullet-list {
+        margin-top: 0.25rem;
+      }
+
+      ul.bullet-list li {
+        margin-bottom: 0.14rem;
+      }
+
+      .entry-meta,
+      .cert-date {
+        font-size: 8.5pt;
+        color: #1e40af;
+      }
+
+      .resume-contact-line a,
+      .entry-head,
+      .skill-label,
+      strong {
+        color: #111827;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="index.html#contact">&larr; Back to Portfolio</a>
+    <button class="btn btn-primary" type="button" onclick="window.print()">
+      Print / Save as PDF
+    </button>
+  </div>
+
+  <main class="resume-sheet">
+    <header class="resume-header">
+      <h1 class="resume-name">IYYAPPAN V</h1>
+      <p class="resume-role">Cloud &amp; DevOps Engineer</p>
+      <div class="resume-contact-rows">
+        <div class="resume-contact-line">
+          <span>Email: <a href="mailto:iyyappaniyyappan48998@gmail.com">iyyappaniyyappan48998@gmail.com</a></span>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="tel:+916379216605">+91-6379216605</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>Chennai, Tamil Nadu, India</span>
+        </div>
+        <div class="resume-contact-line">
+          <span>LinkedIn: <a href="https://www.linkedin.com/in/iyyappan05devops" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/iyyappan05devops</a></span>
+          <span class="sep" aria-hidden="true">|</span>
+          <span>GitHub: <a href="https://github.com/iyyappan48998" target="_blank" rel="noopener noreferrer">https://github.com/iyyappan48998</a></span>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p>
+        I am a Cloud/DevOps engineer with hands-on exposure to cloud platforms and DevOps automation
+        through academic and personal projects in AWS deployment, IAM security, Linux
+        administration, and CI/CD automation using GitHub Actions and Jenkins, seeking to build and
+        maintain reliable, scalable, and cost-efficient cloud infrastructure.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span>B.Sc. Information Technology</span>
+          <span class="entry-meta">July 2023 – May 2026</span>
+        </div>
+        <div class="entry-sub"><em>Mass College of Arts and Science</em> &nbsp;|&nbsp; Percentage: 76%</div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span>Higher Secondary</span>
+          <span class="entry-meta">June 2021 – April 2023</span>
+        </div>
+        <div class="entry-sub"><em>George Higher Secondary School</em> &nbsp;|&nbsp; Percentage: 74%</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <span class="skill-label">Cloud Platforms:</span>
+          <span class="skill-value">AWS (EC2, S3, IAM, VPC, RDS, Lambda, CloudWatch), Azure (Basics)</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">CI/CD Tools:</span>
+          <span class="skill-value">Jenkins, GitHub Actions, GitLab CI/CD</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Infrastructure as Code:</span>
+          <span class="skill-value">Terraform, AWS CloudFormation</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Scripting &amp; Automation:</span>
+          <span class="skill-value">Bash, Python, PowerShell</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Version Control:</span>
+          <span class="skill-value">Git, GitHub</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Operating Systems:</span>
+          <span class="skill-value">Linux (Ubuntu), Windows Server</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Networking:</span>
+          <span class="skill-value">TCP/IP, DNS, HTTP/S, Load Balancers, Firewalls, VPN</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Security:</span>
+          <span class="skill-value">IAM Policies, Security Groups</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Databases:</span>
+          <span class="skill-value">MySQL, PostgreSQL, MongoDB</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Programming:</span>
+          <span class="skill-value">HTML, CSS, JS &amp; Python</span>
+        </div>
+        <div class="skill-row">
+          <span class="skill-label">Tools:</span>
+          <span class="skill-value">VS Code, PuTTY, MobaXterm</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Soft Skills</h2>
+      <ul class="bullet-list">
+        <li>Technical Troubleshooting</li>
+        <li>Teamwork and Collaboration</li>
+        <li>Adaptability and Continuous Learning</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Academic Projects</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title-group">
+            <span>CI/CD Pipeline Automation</span>
+            <span class="sep" aria-hidden="true">|</span>
+            <span class="entry-tag">GitHub Actions, Jenkins</span>
+          </div>
+        </div>
+        <ul class="bullet-list">
+          <li>Designed and implemented an end-to-end CI/CD pipeline using GitHub Actions and Jenkins, automating build, test, and deployment stages triggered on every push to the main branch.</li>
+          <li>Configured GitHub Actions workflows to run automated builds and test suites on commit, catching integration issues before deployment.</li>
+          <li>Set up Jenkins jobs to orchestrate downstream deployment steps, reducing manual release effort and ensuring consistent, repeatable deployments.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title-group">
+            <span>Buy @Anything – Serverless E-Commerce Website</span>
+          </div>
+        </div>
+        <ul class="bullet-list">
+          <li>Built a serverless e-commerce website where users can browse products, view product details, add products to a shopping cart, and place orders.</li>
+          <li>Used AWS cloud services to provide a scalable, reliable, and cost-effective architecture.</li>
+          <li><strong>Amazon S3:</strong> Hosted and deployed the frontend website.</li>
+          <li><strong>Amazon API Gateway:</strong> Connected the frontend with backend REST APIs.</li>
+          <li><strong>AWS Lambda:</strong> Developed and executed backend logic using Python.</li>
+          <li><strong>Amazon DynamoDB:</strong> Stored and managed product, user, and order data.</li>
+          <li><strong>AWS IAM:</strong> Managed user roles, access policies, and permissions between AWS services.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul class="cert-rows">
+        <li class="cert-row-item">
+          <span>&bull;&nbsp; English Language Communication — STEP, The Hindu Group</span>
+          <span class="cert-date">Sep 2025</span>
+        </li>
+        <li class="cert-row-item">
+          <span>&bull;&nbsp; Fundamentals of Web Development — Edunet IBM SkillBuild</span>
+          <span class="cert-date">Sep 2025</span>
+        </li>
+        <li class="cert-row-item">
+          <span>&bull;&nbsp; AWS Certified Cloud Practitioner (CLF-C02) — Amazon Web Services</span>
+          <span class="cert-date">2026</span>
+        </li>
+        <li class="cert-row-item">
+          <span>&bull;&nbsp; AWS Certified Cloud — Login360</span>
+          <span class="cert-date">2026</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    if (window.location.hash === "#print") {
+      window.addEventListener("load", () => window.print());
+    }
+  </script>
+</body>
+</html>
